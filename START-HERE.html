@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:; script-src 'unsafe-inline'; connect-src 'none'">
+<title>CF Attach · Setup for Windows</title>
+<link rel="icon" href="Browser/icon-48.png">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152e30;--sub:#526565;--edge:#dce6e2;--accent:#087358;--mint:#7cf4bc;--teal:#0c3937;--bg:#f4f7f5}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 "Segoe UI",system-ui,sans-serif}
+main{width:min(1020px,92%);margin:0 auto}
+nav,footer,.flow,.eyebrow,.tabs,.bar{display:flex;align-items:center}
+nav,footer{justify-content:space-between;gap:12px;padding:24px 0}
+nav div{display:flex;align-items:center;gap:11px;font-size:22px;font-weight:720;letter-spacing:-.9px}
+nav span,footer{font-weight:500;font-size:13px;color:var(--sub)}
+nav img{display:block;width:38px;height:38px}
+header{background:radial-gradient(75% 185% at 96% 56%,#175953 0%,#0d3837 69%,#0b3231 100%);color:#fff;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:30px;padding:40px 48px;border-radius:25px;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#a1ffdc33 1px,transparent 1.3px) 0 0/19px 19px;mask-image:linear-gradient(90deg,transparent 40%,#000)}
+header>*{position:relative}
+.eyebrow{letter-spacing:1.8px;font-size:11px;font-weight:730;text-transform:uppercase;color:var(--mint);gap:9px}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px #6de0af16}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,4.2vw,55px);font-weight:650;line-height:1.07;letter-spacing:-2.3px;margin:13px 0 16px}
+h1 span{color:var(--mint)}
+header p{color:#d2e7df;max-width:455px;font-size:16px}
+.demo{border:1px solid #87b5a576;background:#0d292ae8;box-shadow:0 16px 43px #041b1945;border-radius:17px;padding:0 18px 18px;max-width:342px;width:100%;justify-self:center}
+.demo .bar{padding:14px 2px;justify-content:space-between;gap:16px;color:#c9dfdb;font-size:12px}
+.demo .bar span{display:flex;align-items:center;gap:10px}
+.demo .bar b{color:#7bf2c7;font:600 15px/1 Consolas,monospace}
+.mock{padding:13px 15px;background:#fff;border-radius:6px;color:#171717;font:14px/1.4 Arial,sans-serif}
+.mock h4{margin:0 0 10px;color:#3b5998;font:700 15px Verdana,sans-serif;border-bottom:1px solid #ccc;padding-bottom:7px}
+.mock span{font-size:12px;display:block;margin-top:4px;color:#555}
+.mock .bad{font-weight:bold;color:#ac2020}
+.mock hr{border:none;border-top:1px solid #ddd;margin:12px 0}
+.mock i{color:#188038;font-style:normal}
+.mock em{font-style:normal;color:#3b5998;float:right}
+.prep{margin:22px 0 0;padding:18px 23px;border-left:3px solid #098161;background:#e5f4ec}
+.prep p{margin-top:5px;font-size:14px}
+.flow{margin:31px 0 17px;justify-content:space-between;gap:6px;flex-wrap:wrap}
+h2{font-size:24px;letter-spacing:-.9px;line-height:1.2}
+.tabs{gap:4px;background:#e5ece8;border-radius:13px;padding:4px}
+button{font:600 13px "Segoe UI",system-ui,sans-serif;cursor:pointer;border:none;outline-offset:3px;color:var(--sub);background:transparent;padding:8px 17px;border-radius:10px}
+.tabs [aria-pressed=true]{color:var(--ink);background:#fff;box-shadow:0 1px 4px #1634321a}
+button:hover{color:var(--accent)}
+ol{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:15px;counter-reset:setup}
+li{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:23px 25px;counter-increment:setup;min-width:0}
+h3{display:flex;align-items:center;gap:11px;font-size:18px;line-height:1.3;letter-spacing:-.4px;font-weight:650}
+li h3:before{content:counter(setup);background:#def6eb;color:#0b684f;flex:none;width:29px;height:29px;display:grid;place-items:center;border-radius:50%;font:650 14px "Segoe UI",system-ui,sans-serif}
+li p,.faq p{font-size:14px;color:var(--sub);margin-top:12px;line-height:1.65}
+b,strong{font-weight:630;color:var(--ink)}
+code,kbd{font:13px/1.4 Consolas,monospace;color:#155644;overflow-wrap:anywhere}
+kbd{border:1px solid #d8e1dd;border-bottom-width:2px;border-radius:5px;background:#f6faf7;padding:1px 5px;white-space:nowrap}
+.copy{display:flex;align-items:center;justify-content:space-between;background:#f3f7f5;gap:6px;border:1px solid #e3eae6;border-radius:10px;padding:6px 6px 6px 13px;margin-top:14px;min-height:45px}
+.copy code{color:#144333;user-select:all;font-weight:500}
+.copy button{flex-shrink:0;border-radius:7px;background:white;color:var(--accent);border:1px solid #d3e3dc;padding:6px 12px;font-size:12px}
+.note{background:#e1f2e9;color:#294f44;border-radius:15px;margin:18px 0 32px;padding:17px 23px;font-size:14px;display:flex;align-items:flex-start;gap:12px}
+.note svg{flex-shrink:0;margin-top:2px;color:var(--accent)}
+.faq{margin:0 0 14px}
+.faq h2{margin:0 0 10px}
+details{border-bottom:1px solid #d3e2db;padding:15px 4px}
+summary{font-size:15px;cursor:pointer;font-weight:600}
+details p{max-width:850px;margin-bottom:8px}
+footer{padding:15px 0 40px}
+@media(max-width:780px){header{grid-template-columns:1fr;padding:30px;gap:20px}.demo{max-width:100%}ol{grid-template-columns:1fr}h1{font-size:42px}.flow{gap:15px}.tabs button{padding:7px 12px}}
+@media(max-width:460px){nav span{font-size:11px}header{padding:22px}h1{font-size:35px}li{padding:18px}.copy code{font-size:12px}footer{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<nav><div><img src="Browser/icon-128.png" alt="">CF Attach</div><span>Windows x64 &nbsp; / &nbsp; Version 1.2.0</span></nav>
+<header>
+<div>
+<div class="eyebrow">Local setup guide</div>
+<h1>Code in VS Code.<br><span>Click Submit.</span></h1>
+<p>Switch to Codeforces and your active solution appears in the file field. Check the file and compiler, then submit when you’re ready.</p>
+</div>
+<div class="demo" aria-label="Examples of matching and blocked files">
+<div class="bar"><span><b>&lt;/&gt;</b> Codeforces file field</span>Preview</div>
+<div class="mock">
+<h4>→ Submit? &nbsp; · &nbsp; Problem 4B</h4>
+4B_Before_an_Exam.cpp
+<span><i>✓</i> 4B · VS Code · 998 B <em>↻ &nbsp; ×</em></span>
+<hr>No file chosen
+<span class="bad">ⓘ File 1B ≠ 4B <em>↻</em></span>
+</div>
+</div>
+</header>
+<section class="prep">
+<strong>Before you start</strong>
+<p>Use Windows 10 or 11 x64, desktop VS Code 1.85 or newer, and Brave, Chrome or Edge. Extract the entire ZIP to a permanent folder. The unsigned VSIX includes a Windows helper. You can inspect its source in <b>Source</b>.</p>
+<p>Use a separate folder for your solutions. Once attached, a file is readable by the Codeforces page, including any unsaved edits.</p>
+</section>
+<div class="flow">
+<h2>First-time installation</h2>
+<div class="tabs" role="group" aria-label="Choose your browser">
+<button aria-pressed="true" data-browser="brave">Brave</button>
+<button aria-pressed="false" data-browser="chrome">Chrome</button>
+<button aria-pressed="false" data-browser="edge">Edge</button>
+</div>
+</div>
+<ol>
+<li>
+<h3>Install in VS Code</h3>
+<p>In desktop VS Code, press <kbd>Ctrl+Shift+P</kbd> and run the command below. Select <b style="white-space:nowrap">CF-Attach.vsix</b> next to this guide. Reload VS Code if prompted.</p>
+<div class="copy"><code>Extensions: Install from VSIX...</code><button>Copy</button></div>
+</li>
+<li>
+<h3>Choose your solutions folder</h3>
+<p>Open the folder where you write solutions. Press <kbd>Ctrl+Shift+P</kbd> and run the command below. Choose your own folder, for example <code>D:\Codeforces\Solutions</code>. Click <b>Use for Codeforces</b>, then <b>Enable</b>. Look for <b>Local check passed</b>.</p>
+<div class="copy"><code>CF Attach: Set Up</code><button>Copy</button></div>
+</li>
+<li>
+<h3>Connect <span id="browser-name" style="margin-left:-6px">Brave</span></h3>
+<p>Paste the address below into the browser address bar. Enable <b>Developer mode</b>, click <b>Load unpacked</b> and select the <b>Browser</b> folder beside this guide. When you see <code>manifest.json</code>, click <b>Select Folder</b>. Leave the individual files alone.</p>
+<div class="copy"><code id="address">brave://extensions</code><button>Copy</button></div>
+</li>
+<li>
+<h3>Check the connection</h3>
+<p>Save <code>4B.cpp</code> with a line such as <code>// Test</code> in your chosen folder. Keep it active in VS Code. Open <b>CF Attach</b> from the browser’s Extensions menu. Look for <b>Ready in VS Code</b> and the correct filename.</p>
+<p>Sign in and open <code>codeforces.com/contest/4/problem/B</code>. Refresh the tab. Look for <b>4B</b> under the file field. Stop here without submitting.</p>
+</li>
+</ol>
+<div class="note">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.7"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>
+<div><b>How to identify each solution</b><br>Use the contest number and index from the URL. For problem 4B, use <code>4B.cpp</code>, <code>4/B.cpp</code>, or put <code>// CF: 4B</code> at the top of your file. The default <code>.cph</code> record can supply the number automatically. Switch to <code>1B.cpp</code> on the same page to check that the field clears and Submit is disabled.</div>
+</div>
+<section class="faq">
+<h2>While you code</h2>
+<details><summary>How do I switch files or open a problem quickly?</summary>
+<p>Focus the file in your most recent VS Code window, then switch to Codeforces. Each time you return, the tool reads a new snapshot. Click the circular arrow to refresh. The × detaches the file for this page. A manually chosen file takes priority. Clear any existing code in the website editor to use the file field.</p>
+<p>Optional shortcut <kbd>Ctrl+Alt+F9</kbd> opens a problem in your Windows default browser. Names like <code>4B.cpp</code> and <code>4/B.cpp</code> supply the ID. If asked, enter an ID such as <code>4B</code>. Opening a page does not assign an ID to the file. You can also navigate to the problem in your browser.</p>
+<p>A blank contest dropdown can be filled from a matching ID. Otherwise choose the problem yourself. If the file and problem disagree, switch to the correct file or problem. The tool will check again.</p>
+</details>
+<details><summary>What does the check mark mean?</summary>
+<p>A green check means the contest ID and index both match. For example, 1B and 4B are different problems. B1 and B2 are also distinct. If both the filename and the page contain a title, CF Attach checks the full title, ignoring case, punctuation and spacing.</p>
+<p>For <code>main.cpp</code>, start with a comment such as <code>// CF: 4B</code> or <code>// URL: https://codeforces.com/contest/4/problem/B</code>. The extension checks a matching Competitive Programming Helper record in the default <code>.cph</code> folder when available. It does not send your test cases to the browser.</p>
+<p>Missing or conflicting IDs block submission. Check your filename, parent folder, header and CPH problem URL. A title by itself cannot supply the contest number. For translated titles, a filename containing only the full ID works. The tool cannot tell what your code actually solves.</p>
+<p>For manually selected files, put the full ID in the filename or leading comment. Switch off Auto-attach to use the standard file picker without CF Attach checks.</p>
+</details>
+<details><summary>How are languages and edits handled?</summary>
+<p>A compatible compiler stays selected. For a different language the tool tries to match the source extension, preferring GNU G++20 for C++ and PyPy 3 for Python when offered. Check your choice before submitting. Turn off <b>Match compiler</b> in the popup to choose manually.</p>
+<p>Files must already have a local filename, contain text and fit within 256 KiB when encoded as UTF-8. Edits in an existing file are included without saving over your disk copy. Untitled documents, untrusted workspaces, remote editors, folders outside the selected tree and unsupported extensions are excluded.</p>
+</details>
+<details><summary>What if the file does not appear?</summary>
+<p>Run <b>CF Attach: Check Connection</b> in VS Code. If necessary, repeat setup to repair the Windows registration. Open the browser popup and click the refresh icon. Confirm auto-attach is on, the extension is allowed on codeforces.com, and you loaded the folder that contains <code>manifest.json</code>. Reload the page.</p>
+<p>Check that you’re signed in and the contest allows submissions. Look for a visible Choose File control on a problem page or the Submit Code tab. The extension runs only on supported forms at <code>https://codeforces.com</code>. If the form layout changes, you can still select your file manually.</p>
+<p>This is an unsigned build for Windows 10/11 x64. Inspect the included source before installing. Managed computers may restrict native messaging or unpacked extensions. If blocked, keep your security protections enabled and use manual upload.</p>
+</details>
+<details><summary>How do I pause or uninstall?</summary>
+<p>Toggle <b>Auto-attach</b> in the browser popup, or click the CF item in the VS Code status bar and choose <b>Pause sharing</b>. You can also change the approved folder there.</p>
+<p>To uninstall, first run <b>CF Attach: Disconnect and Remove Local Setup</b> in VS Code. Then remove both extensions and delete the extracted folder if you wish. Your solution files remain untouched.</p>
+</details>
+<details><summary>What runs on my laptop?</summary>
+<p>The VS Code extension registers a Windows helper just for your Windows user. The browser starts it for a request, and it exits after replying through a local named pipe. There is no web server, hosted backend, account token, clipboard copy of your solution or telemetry. The popup reads the filename and status without requesting the code.</p>
+<p>The <b>Source</b> folder contains the VS Code and Windows helper source, tests and build notes. The browser files run directly from <b>Browser</b>. The copy buttons in this guide copy only the command or address beside them.</p>
+</details>
+</section>
+<footer><span>CF Attach &nbsp; / &nbsp; Independent project</span><span>Local connection · Manual submit</span></footer>
+</main>
+<script>
+const tabs = document.querySelectorAll('[data-browser]');
+tabs.forEach(tab => tab.addEventListener('click',()=>{
+    tabs.forEach(item=>item.setAttribute('aria-pressed',String(tab===item)));
+    document.getElementById('browser-name').textContent=tab.textContent;
+    document.getElementById('address').textContent=tab.dataset.browser+'://extensions';
+}));
+document.querySelectorAll('.copy button').forEach(button=>button.addEventListener('click',async()=>{
+    const text = button.previousElementSibling;
+    try {
+        await navigator.clipboard.writeText(text.textContent);
+        button.textContent='Copied';
+    } catch {
+        const selection=window.getSelection(), range=document.createRange();
+        range.selectNodeContents(text);selection.removeAllRanges();selection.addRange(range);
+        button.textContent='Ctrl+C';
+    }
+    setTimeout(()=>button.textContent='Copy',1600);
+}));
+</script>
+</body>
+</html>

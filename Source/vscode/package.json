@@ -1,0 +1,77 @@
+{
+  "name": "cf-attach",
+  "version": "1.2.0",
+  "displayName": "CF Attach",
+  "description": "Send the active solution to the Codeforces file field locally. Submit it yourself.",
+  "publisher": "cfattach-local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "icon": "icon.png",
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Only trusted folders can share a solution."
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cfAttach.setup",
+        "title": "Set Up",
+        "category": "CF Attach"
+      },
+      {
+        "command": "cfAttach.menu",
+        "title": "Manage Connection",
+        "category": "CF Attach"
+      },
+      {
+        "command": "cfAttach.check",
+        "title": "Check Connection",
+        "category": "CF Attach"
+      },
+      {
+        "command": "cfAttach.openProblem",
+        "title": "Open Problem",
+        "category": "CF Attach"
+      },
+      {
+        "command": "cfAttach.disconnect",
+        "title": "Disconnect and Remove Local Setup",
+        "category": "CF Attach"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "cfAttach.openProblem",
+        "key": "ctrl+alt+f9",
+        "when": "editorTextFocus && isWindows"
+      }
+    ]
+  },
+  "files": [
+    "bridge.js",
+    "identity.js",
+    "extension.js",
+    "LICENSE",
+    "icon.png",
+    "GO-LICENSE.txt",
+    "README.md",
+    "bin/cfattach.exe"
+  ]
+}

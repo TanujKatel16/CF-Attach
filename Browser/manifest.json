@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "CF Attach",
+  "description": "Attach the active VS Code solution to the Codeforces file field. You choose when to submit.",
+  "version": "1.2.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAolcigGVFM881vgd1+uFPJkMXgfuLi6LkiJLd9VP2rOu0xp8nJhi7H00EMs+ah4tOTipVV0YG6TLRW2ybYFYHIQOx9Q9z8LZRdxDtUF7/wohSpW8rbwPicZtqa8g9ie+xABm4JKinnVAuRnKql1V7zX+mAi9ZKs1bwz/F/Rer66iQdcOomh6L/pvVfS4RKJ0SKFDBzAG+hdmmldQz3zC8f6e/vzEqLGAWrBo1toZFrGLNg4jjUfvohfnP33BvoqVzPAydVzn+eECVIbfouFIffUJrbNkLeMMSksiOdritJYDDjt2OM5GySWofm28mws2FBcVGxu16jngjp99ih5Sd7QIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "nativeMessaging",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "CF Attach",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://codeforces.com/problemset/*",
+        "https://codeforces.com/contest/*",
+        "https://codeforces.com/gym/*",
+        "https://codeforces.com/group/*",
+        "https://codeforces.com/edu/course/*"
+      ],
+      "js": [
+        "identity.js",
+        "rules.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

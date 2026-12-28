@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CF Attach</title>
+<link rel="stylesheet" href="popup.css">
+<script src="identity.js" defer></script><script src="rules.js" defer></script><script src="popup.js" defer></script>
+</head>
+<body>
+<header><img src="icon-48.png" alt="" width="36" height="36"><div><h1>CF Attach</h1><div class="eyebrow">VS CODE TO CODEFORCES</div></div>
+<button id="retry" title="Check connection" aria-label="Check connection">
+<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8.1 8.1 0 1 0-1 7M20 4v6h-6"/></svg></button></header>
+<main>
+<section id="preview" aria-live="polite">
+<div class="status" id="status">Connecting</div>
+<h2 id="name">Checking VS Code</h2>
+<p id="detail">Looking for the active editor…</p>
+</section>
+<label><span><strong>Auto-attach</strong><small>Fill the Codeforces file field</small></span><input type="checkbox" role="switch" id="enabled" checked></label>
+<label><span><strong>Match compiler</strong><small>Keep a compatible selection</small></span><input type="checkbox" role="switch" id="autoLanguage" checked></label>
+</main>
+<footer>
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>
+Local connection<span>·</span>Manual submit</footer>
+</body></html>

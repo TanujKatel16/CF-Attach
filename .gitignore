@@ -1,0 +1,18 @@
+# Local development and rebuilds
+node_modules/
+Source/vscode/bin/
+CF-Attach-rebuilt.vsix
+*.log
+*.tmp
+*.zip
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Machine-specific settings and secrets
+.env
+.env.*
+*.pem
+*.key
+active.json
+local.cfattach.bridge.json
